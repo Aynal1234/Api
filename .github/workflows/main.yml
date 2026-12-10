@@ -29,6 +29,10 @@ jobs:
           if [ ! -d "android" ]; then
             flutter create . --project-name photo_enhancer --platforms android
           fi
+          if [ -f "main.dart" ]; then
+            mkdir -p lib
+            cp -f main.dart lib/main.dart
+          fi
 
       - name: Add Android permissions to AndroidManifest.xml
         run: |
